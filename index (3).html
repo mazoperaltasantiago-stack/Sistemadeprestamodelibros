@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sistema de Gestión de Préstamos de Libros</title>
+  <style>
+  /* ======== ESTILOS GENERALES ======== */
+  body {
+    font-family: 'Poppins', Arial, sans-serif;
+    margin: 0;
+    background: linear-gradient(135deg, #a0c4ff, #bdb2ff, #ffc6ff);
+    color: #333;
+    min-height: 100vh;
+    background-attachment: fixed;
+  }
+
+  h1 {
+    text-align: center;
+    color: white;
+    background: linear-gradient(90deg, #0077ff, #8c52ff);
+    padding: 25px;
+    margin: 0;
+    font-size: 2.3em;
+    text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.25);
+    letter-spacing: 1px;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.2);
+  }
+
+  /* ======== CONTENEDORES ======== */
+  .form-section {
+    background: white;
+    padding: 25px;
+    margin: 40px auto;
+    max-width: 850px;
+    border-radius: 20px;
+    box-shadow: 0 6px 25px rgba(0, 0, 0, 0.15);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 3px solid transparent;
+    background-image: linear-gradient(white, white),
+      linear-gradient(135deg, #0077ff, #ff85c1);
+    background-origin: border-box;
+    background-clip: content-box, border-box;
+  }
+
+  .form-section:hover {
+    transform: scale(1.02);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+  }
+
+  h2 {
+    color: #0077ff;
+    border-left: 8px solid #ff85c1;
+    padding-left: 10px;
+    font-size: 1.4em;
+    margin-bottom: 15px;
+  }
+
+  /* ======== CAMPOS ======== */
+  input {
+    padding: 12px;
+    margin: 8px 5px;
+    border-radius: 10px;
+    border: 2px solid #ccc;
+    width: calc(33% - 16px);
+    font-size: 1em;
+    transition: all 0.2s ease;
+    background: #f9f9f9;
+  }
+
+  input:focus {
+    border-color: #0077ff;
+    outline: none;
+    box-shadow: 0 0 8px rgba(0, 119, 255, 0.4);
+    background: #fff;
+  }
+
+  /* ======== BOTONES ======== */
+  button {
+    padding: 12px 22px;
+    background: linear-gradient(135deg, #0077ff, #8c52ff, #ff85c1);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    margin-top: 10px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    transition: all 0.3s ease;
+  }
+
+  button:hover {
+    background: linear-gradient(135deg, #005ce6, #6d28ff, #ff4f9c);
+    transform: scale(1.08);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.25);
+  }
+
+  /* ======== TABLAS ======== */
+  table {
+    width: 90%;
+    margin: 40px auto;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+    animation: fadeIn 1s ease;
+  }
+
+  th, td {
+    padding: 14px;
+    border-bottom: 1px solid #eee;
+    text-align: center;
+  }
+
+  th {
+    background: linear-gradient(90deg, #0077ff, #8c52ff);
+    color: white;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+
+  tr:hover td {
+    background: #f0f4ff;
+    transition: background 0.3s ease;
+  }
+
+  .empty {
+    text-align: center;
+    color: #777;
+    padding: 25px;
+    font-style: italic;
+  }
+
+  /* ======== ANIMACIONES ======== */
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(15px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* ======== RESPONSIVE ======== */
+  @media (max-width: 768px) {
+    input {
+      width: 100%;
+      margin-bottom: 10px;
+    }
+
+    .form-section {
+      width: 90%;
+      padding: 20px;
+    }
+
+    table {
+      font-size: 0.9em;
+    }
+
+    button {
+      width: 100%;
+      margin-top: 15px;
+    }
+  }
+</style>
+</head>
+<body>
+  <h1>📚 Sistema de Gestión de Préstamos de Libros</h1>
+
+  <!-- Sección para registrar libros -->
+  <section class="form-section">
+    <h2>Registrar Libro</h2>
+    <input type="text" id="titulo" placeholder="Título del libro" />
+    <input type="text" id="autor" placeholder="Autor" />
+    <input type="float" id="codigo" placeholder="Código o ID del libro" />
+    <button onclick="agregarLibro()">Agregar Libro</button>
+  </section>
+
+  <!-- Sección para registrar préstamos -->
+  <section class="form-section">
+    <h2>Registrar Préstamo</h2>
+    <input type="float" id="codigoPrestamo" placeholder="Código del libro" />
+    <input type="text" id="usuario" placeholder="Nombre del estudiante" />
+    <button onclick="prestarLibro()">Prestar Libro</button>
+  </section>
+
+  <h2>📘 Libros Registrados</h2>
+  <table id="tablaLibros">
+    <thead>
+      <tr>
+        <th>Código</th>
+        <th>Título</th>
+        <th>Autor</th>
+        <th>Estado</th>
+        <th>Acción</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <script>
+    // Array de libros (se guarda en localStorage)
+    let libros = JSON.parse(localStorage.getItem("libros")) || [];
+
+    // Guardar datos en localStorage
+    function guardarDatos() {
+      localStorage.setItem("libros", JSON.stringify(libros));
+      mostrarLibros();
+    }
+
+    // Agregar un libro nuevo
+    function agregarLibro() {
+      const titulo = document.getElementById("titulo").value.trim();
+      const autor = document.getElementById("autor").value.trim();
+      const codigo = document.getElementById("codigo").value.trim();
+
+      if (!titulo || !autor || !codigo) {
+        alert("Por favor llena todos los campos.");
+        return;
+      }
+
+      // Verificar si el código ya existe
+      if (libros.find(l => l.codigo === codigo)) {
+        alert("Ya existe un libro con ese código.");
+        return;
+      }
+
+      const nuevoLibro = {
+        codigo,
+        titulo,
+        autor,
+        estado: "Disponible",
+        usuario: ""
+      };
+
+      libros.push(nuevoLibro);
+      guardarDatos();
+
+      document.getElementById("titulo").value = "";
+      document.getElementById("autor").value = "";
+      document.getElementById("codigo").value = "";
+    }
+
+    // Mostrar la lista de libros
+    function mostrarLibros() {
+      const tbody = document.querySelector("#tablaLibros tbody");
+      tbody.innerHTML = "";
+
+      if (libros.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5" class="empty">No hay libros registrados</td></tr>';
+        return;
+      }
+
+      libros.forEach((libro) => {
+        const fila = document.createElement("tr");
+        fila.innerHTML = `
+          <td>${libro.codigo}</td>
+          <td>${libro.titulo}</td>
+          <td>${libro.autor}</td>
+          <td>${libro.estado}</td>
+          <td>
+            ${libro.estado === "Disponible"
+              ? `<button onclick="prestarLibro('${libro.codigo}')">Prestar</button>`
+              : `<button onclick="devolverLibro('${libro.codigo}')">Devolver</button>`}
+          </td>
+        `;
+        tbody.appendChild(fila);
+      });
+    }
+
+    // Prestar un libro
+    function prestarLibro(codigo = null) {
+      if (!codigo) codigo = document.getElementById("codigoPrestamo").value.trim();
+      const usuario = document.getElementById("usuario").value.trim();
+
+      if (!codigo || !usuario) {
+        alert("Por favor ingresa el código del libro y el nombre del estudiante.");
+        return;
+      }
+
+      const libro = libros.find(l => l.codigo === codigo);
+      if (!libro) {
+        alert("No se encontró el libro.");
+        return;
+      }
+
+      if (libro.estado === "Prestado") {
+        alert("Este libro ya está prestado.");
+        return;
+      }
+
+      libro.estado = "Prestado";
+      libro.usuario = usuario;
+      guardarDatos();
+
+      document.getElementById("codigoPrestamo").value = "";
+      document.getElementById("usuario").value = "";
+    }
+
+    // Devolver un libro
+    function devolverLibro(codigo) {
+      const libro = libros.find(l => l.codigo === codigo);
+      libro.estado = "Disponible";
+      libro.usuario = "";
+      guardarDatos();
+    }
+
+    // Mostrar datos al cargar
+    mostrarLibros();
+  </script>
+</body>
+</html>
